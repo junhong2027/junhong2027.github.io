@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赛事宣传物料工作台 - 深圳赛区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:30px 16px;background:#f3f6fa;color:#202b3c;font-family:"Microsoft YaHei",sans-serif}.container{max-width:1000px;margin:auto;background:white;border-radius:18px;padding:28px;box-shadow:0 8px 35px rgba(0,0,0,.05)}.header{margin-bottom:25px}.header small{color:#718096}.header h1{font-size:25px;margin-bottom:8px}.content{display:grid;grid-template-columns:300px 1fr;gap:32px}.poster{width:100%;border-radius:10px;display:block}.info h2{margin-top:0}.info p{color:#64748b;line-height:1.8;word-break:break-all}.link{background:#f2f5f9;padding:14px;border-radius:8px;word-break:break-all;font-size:14px}button{display:block;width:100%;padding:14px;margin-top:13px;border:none;border-radius:9px;cursor:pointer;font-size:15px;font-weight:bold}.primary{background:#2563eb;color:white}.secondary{background:#eaf0f8;color:#334155}button:hover{opacity:.88}#status{margin-top:18px;padding:12px;background:#f1f5f9;border-radius:8px;font-size:14px;line-height:1.6}@media(max-width:650px){.content{grid-template-columns:1fr}.container{padding:18px}.poster{max-width:320px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><small>赛事宣传物料工作台 / 2027</small><h1>桃李逐梦 · 深圳展区</h1><p>一键复制赛事海报及微信公众号推文</p></div>
+<div class="content">
+<div><img id="poster" class="poster" src="./poster.jpg" alt="深圳赛区赛事海报"></div>
+<div class="info"><h2>深圳赛区宣传资料</h2><p>赛事名称：2027桃李逐梦舞蹈美育成果展演</p><p>展演地点：光明文化艺术中心</p><p>展演时间：2027年1月9日、1月10日</p><h3>微信公众号推文</h3><div class="link" id="articleLink">https://mp.weixin.qq.com/s/UZdnnmjjf1taVCT2S3tEhQ</div>
+<button class="primary" onclick="copyAll()">一键复制海报 + 推文链接</button>
+<button class="secondary" onclick="copyPoster()">单独复制海报</button>
+<button class="secondary" onclick="copyLink()">单独复制推文链接</button>
+<div id="status">等待操作……</div></div>
+</div></div>
+<script>
+const articleUrl="https://mp.weixin.qq.com/s/UZdnnmjjf1taVCT2S3tEhQ";
+function status(m){document.getElementById("status").innerText=m}
+async function getPosterBlob(){const r=await fetch("./poster.jpg");if(!r.ok)throw new Error("海报读取失败，请检查 poster.jpg");const b=await r.blob();const bm=await createImageBitmap(b);const c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;c.getContext("2d").drawImage(bm,0,0);return new Promise((res,rej)=>c.toBlob(x=>x?res(x):rej(new Error("图片转换失败")),"image/png"))}
+async function copyAll(){try{if(!navigator.clipboard||!window.ClipboardItem)throw new Error("当前浏览器不支持图片富文本复制，请使用 HTTPS 和新版 Chrome");const p=await getPosterBlob();const html=`<div><img src="cid:poster" alt="深圳赛区海报"><p><a href="${articleUrl}">查看微信公众号推文</a></p></div>`;await navigator.clipboard.write([new ClipboardItem({"image/png":p,"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([articleUrl],{type:"text/plain"})})]);status("复制成功！请切换到微信聊天框，尝试 Ctrl + V。")}catch(e){status("复制失败："+e.message)}}
+async function copyPoster(){try{const p=await getPosterBlob();await navigator.clipboard.write([new ClipboardItem({"image/png":p})]);status("海报图片已复制，可以到微信粘贴。")}catch(e){status("图片复制失败："+e.message)}}
+async function copyLink(){try{await navigator.clipboard.writeText(articleUrl);status("微信公众号推文链接已复制。")}catch(e){status("链接复制失败："+e.message)}}
+</script>
+</body>
+</html>
