@@ -1,5 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head><meta charset="UTF-8"><title>我的第一个网站</title></head>
-<body><h1>我的第一个网站</h1><p>GitHub Pages 测试页，网站已成功上线。</p></body>
-</html>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少儿舞蹈赛事档期系统（演示版）</title>
+<style>body{font-family:-apple-system,"PingFang SC",sans-serif;margin:0;background:#fff8f0;color:#222}header{background:#c0000c;color:#fff;padding:20px;text-align:center}h1{margin:0;font-size:22px}.sub{opacity:.9;font-size:13px;margin-top:6px}.wrap{max-width:900px;margin:16px auto;padding:0 12px}.hour{margin:14px 0 6px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cell{background:#fff;border:1px solid #f0c9c9;border-radius:8px;padding:12px 0;text-align:center;font-size:13px;cursor:pointer}.cell:hover{background:#ffecec}.cell.locked{background:#ddd;color:#888}.tip{background:#fff3cd;border:1px solid #ffe08a;padding:10px;border-radius:8px;font-size:13px}</style></head>
+<body><header><h1>少儿舞蹈赛事档期系统</h1><div class="sub">公开演示版 · 9:00–21:00 每小时14个节目位</div></header>
+<div class="wrap"><div class="tip">演示版：点格子可以试选，不保存、不收费、没有客户数据。正式锁定请联系对接老师。</div><div id="app"></div></div>
+<script>
+const app=document.getElementById('app');
+for(let h=9;h<21;h++){const t=document.createElement('div');t.className='hour';t.textContent=h+':00';app.appendChild(t);
+const g=document.createElement('div');g.className='grid';
+for(let i=1;i<=14;i++){const c=document.createElement('div');c.className='cell';c.textContent=i;
+c.onclick=()=>{c.classList.toggle('locked');c.textContent=c.classList.contains('locked')?'已选':i;};
+g.appendChild(c);}app.appendChild(g);}
+</script></body></html>
